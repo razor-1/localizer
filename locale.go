@@ -131,7 +131,7 @@ func getFallbackTag(tag language.Tag) (language.Tag, error) {
 		return language.Make("en-AU"), nil
 	case "vec-BR", "ise":
 		return language.Italian, nil
-	case "djk", "gpe", "bzj", "lir", "jam", "icr":
+	case "djk", "gpe", "bzj", "lir", "jam", "icr", "psp":
 		return language.English, nil
 	case "ca-valencia":
 		return language.Catalan, nil
@@ -167,6 +167,10 @@ func getFallbackTag(tag language.Tag) (language.Tag, error) {
 		return language.Burmese, nil
 	case "aha":
 		return language.Make("en-GH"), nil
+	case "csl":
+		return language.Chinese, nil
+	case "kvk":
+		return language.Korean, nil
 	}
 
 	return language.Tag{}, fmt.Errorf("no fallback for tag %s", tag.String())
