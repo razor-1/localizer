@@ -135,7 +135,7 @@ func getFallbackTag(tag language.Tag) (language.Tag, error) {
 		return language.English, nil
 	case "ca-valencia":
 		return language.Catalan, nil
-	case "quh", "ssp":
+	case "quh", "ssp", "pys":
 		return language.LatinAmericanSpanish, nil
 	case "fon":
 		return language.Make("ee"), nil

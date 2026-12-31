@@ -423,4 +423,11 @@ func TestGetLocaleData(t *testing.T) {
 	l, err = localizer.GetLocaleData(tag)
 	ta.NoError(err)
 	ta.Equal(language.Korean, language.MustParse(l.Locale))
+
+	tag, err = language.Parse("pys")
+	ta.NoError(err)
+	ta.Equal("pys", tag.String())
+	l, err = localizer.GetLocaleData(tag)
+	ta.NoError(err)
+	ta.Equal(language.LatinAmericanSpanish, language.MustParse(l.Locale))
 }
