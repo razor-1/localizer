@@ -402,4 +402,25 @@ func TestGetLocaleData(t *testing.T) {
 	l, err = localizer.GetLocaleData(tag)
 	ta.NoError(err)
 	ta.Equal("en-GH", language.MustParse(l.Locale).String())
+
+	tag, err = language.Parse("psp")
+	ta.NoError(err)
+	ta.Equal("psp", tag.String())
+	l, err = localizer.GetLocaleData(tag)
+	ta.NoError(err)
+	ta.Equal(language.English, language.MustParse(l.Locale))
+
+	tag, err = language.Parse("csl")
+	ta.NoError(err)
+	ta.Equal("csl", tag.String())
+	l, err = localizer.GetLocaleData(tag)
+	ta.NoError(err)
+	ta.Equal(language.Chinese, language.MustParse(l.Locale))
+
+	tag, err = language.Parse("kvk")
+	ta.NoError(err)
+	ta.Equal("kvk", tag.String())
+	l, err = localizer.GetLocaleData(tag)
+	ta.NoError(err)
+	ta.Equal(language.Korean, language.MustParse(l.Locale))
 }
